@@ -1,0 +1,640 @@
+
+:root {
+  /* assumes browser default root font-size: 16px → 1rem = 16px */
+  --bg: #0b0b0c;
+  --bg-alt: #131315;
+  --surface: #1a1a1d;
+  --border: #2a2a2d;
+  --text: #f5f5f7;
+  --text-muted: #a0a0a6;
+  --accent: #a855f7;
+  --accent-soft: rgba(168, 85, 247, 0.35);
+  --gradient-from: rgba(168, 85, 247, 0.35);
+  --gradient-to: rgba(180, 151, 207, 0.25);
+  --radius: 0.875rem;       /* ~14px */
+  --container-w: 75rem;     /* ~1200px */
+  --transition: 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.dark {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section { padding: 6.25rem 0; position: relative; z-index: 1; }
+
+h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+p { color: var(--text-muted); }
+
+.section-tag {
+  display: inline-block;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.125rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.875em 1.75em;   /* em: scales with the button's own font-size */
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 0.125rem solid transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  color: #fff;
+  box-shadow: 0 0 1.25rem var(--accent-soft);
+}
+.btn-primary:hover {
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0 1.875rem var(--accent-soft);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* =========================================================
+   HEADER / NAV
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(11, 11, 12, 0.75);
+  backdrop-filter: blur(0.75rem);
+  border-bottom: 1px solid var(--border); /* px: hairline border must stay 1 physical pixel */
+}
+
+@media (max-width: 992px) {
+  .site-header {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+  }
+}
+
+.navbar {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.5rem;
+  flex-wrap: nowrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.0625rem;
+}
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta { padding: 0.625em 1.375em; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 0.3125rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 1.5rem;
+  height: 1px; /* px: a hamburger line must stay exactly 1 hairline thick */
+  background: var(--text);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 5.625rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 3.75rem;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+.hero-text .highlight {
+  background: linear-gradient(90deg, var(--accent), #f5f5f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  max-width: 30rem;
+  margin-bottom: 2rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero-card {
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================================
+   AURORA CONTAINER (from Aurora.css)
+   ========================================================= */
+.aurora-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   CARD 1 — Stat Card (glowing)
+   Note: this card's internal geometry (the radial-gradient
+   "spotlight" radius, the orbiting dot's travel path, and the
+   ray) is tuned to a fixed visual size, so px is used for the
+   gradient/keyframe math to keep the glow and dot path precise
+   regardless of the card's rem-based outer size.
+   ========================================================= */
+.hero-card .card {
+  width: 380px;
+  height: 508px;
+  margin: 0 auto;
+  background-color: #011522;
+  border-radius: 16px;
+  z-index: 1;
+}
+.hero-card .tools {
+  display: flex;
+  align-items: center;
+  padding: 18px;
+}
+.hero-card .circle {
+  padding: 0 8px;
+}
+.hero-card .box {
+  display: inline-block;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 50%;
+}
+.hero-card .red {
+  background-color: #ff605c;
+}
+.hero-card .yellow {
+  background-color: #ffbd44;
+}
+.hero-card .green {
+  background-color: #00ca4e;
+}
+
+.hero-card .card__content {
+  width: 100%;
+  height: calc(100% - 50px); /* full height minus the .tools bar */
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+}
+.hero-card .card__content video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75rem;
+  align-items: center;
+}
+.about-points {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.about-points li {
+  padding-left: 1.75rem;
+  position: relative;
+  color: var(--text);
+}
+.about-points li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.about-media {
+  height: 23.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border); /* px: hairline */
+}
+
+/* =========================================================
+   CLASSES
+   ========================================================= */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.class-item {
+  background: var(--surface);
+  border: 1px solid var(--border); /* px: hairline */
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  transition: var(--transition);
+}
+.class-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-0.25rem);
+}
+
+/* =========================================================
+   GALLERY — BounceCards (Card 2)
+   Note: the fan-out transforms below use px for the translate
+   offsets because the JS (GSAP) animates these exact string
+   values — they must match the px math in script.js so the
+   hover-push and entrance animation calculate offsets correctly.
+   ========================================================= */
+.gallery { text-align: center; }
+
+.bounceCardsContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 43.75rem;
+  height: 25rem;
+  margin: 3rem auto 0;
+}
+
+.bounceCardsContainer > .card {
+  position: absolute;
+  width: 12.5rem;
+  height: 12.5rem;
+  aspect-ratio: 1;
+  border: 0.3125rem solid #fff;
+  border-radius: 1.5625rem;
+  overflow: hidden;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.2);
+  background: var(--surface);
+}
+
+.bounceCardsContainer .card .image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* px required: matches transformStyles offsets driven by script.js */
+.gallery-bounce .card-0 { transform: rotate(5deg) translate(-150px); }
+.gallery-bounce .card-1 { transform: rotate(0deg) translate(-70px); }
+.gallery-bounce .card-2 { transform: rotate(-5deg); }
+.gallery-bounce .card-3 { transform: rotate(5deg) translate(70px); }
+.gallery-bounce .card-4 { transform: rotate(-5deg) translate(150px); }
+
+/* =========================================================
+   PRICING
+   ========================================================= */
+.pricing { text-align: center; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--border); /* px: hairline */
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  transition: var(--transition);
+}
+.price-card.featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 1.875rem var(--accent-soft);
+  transform: scale(1.03);
+}
+.price-card .price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--text);
+}
+.price-card .price span {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.price-card ul {
+  list-style: none;
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 0.625rem;
+  color: var(--text-muted);
+}
+.price-card .btn { width: 100%; text-align: center; }
+
+/* =========================================================
+   TRAINERS
+   ========================================================= */
+.trainers { text-align: center; }
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.trainer-card {
+  background: var(--surface);
+  border: 1px solid var(--border); /* px: hairline */
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+}
+.trainer-photo {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border); /* px: hairline */
+  margin: 0 auto 1.25rem;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75rem;
+}
+.contact-details {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--text-muted);
+}
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+.contact-form input,
+.contact-form textarea {
+  background: var(--surface);
+  border: 1px solid var(--border); /* px: hairline */
+  border-radius: 0.625rem;
+  padding: 0.875rem 1.125rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: none;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.contact-form button { justify-self: start; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border); /* px: hairline */
+  padding-top: 4rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.footer-brand p { margin-top: 0.75rem; max-width: 17.5rem; }
+.footer-links h4,
+.footer-social h4 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.footer-links ul,
+.footer-social ul {
+  list-style: none;
+  display: grid;
+  gap: 0.625rem;
+}
+.footer-links a,
+.footer-social a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-links a:hover,
+.footer-social a:hover { color: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border); /* px: hairline */
+  text-align: center;
+  padding: 1.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   PAGE LOADER (full-page, waits for window load)
+   ========================================================= */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.page-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader {
+  position: relative;
+  font-size: 16px;
+  width: 5.5em;
+  height: 5.5em;
+}
+.loader:before {
+  content: '';
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(45deg);
+  height: 100%;
+  width: 4px;
+  background: var(--accent);
+  left: 50%;
+  top: 50%;
+}
+.loader:after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  bottom: 0.18em;
+  width: 1em;
+  height: 1em;
+  background-color: var(--accent);
+  border-radius: 15%;
+  box-shadow: 0 0 12px var(--accent-soft);
+  animation: rollingRock 2.5s cubic-bezier(.79, 0, .47, .97) infinite;
+}
+@keyframes rollingRock {
+  0% { transform: translate(0, -1em) rotate(-45deg); }
+  5% { transform: translate(0, -1em) rotate(-50deg); }
+  20% { transform: translate(1em, -2em) rotate(47deg); }
+  25% { transform: translate(1em, -2em) rotate(45deg); }
+  30% { transform: translate(1em, -2em) rotate(40deg); }
+  45% { transform: translate(2em, -3em) rotate(137deg); }
+  50% { transform: translate(2em, -3em) rotate(135deg); }
+  55% { transform: translate(2em, -3em) rotate(130deg); }
+  70% { transform: translate(3em, -4em) rotate(217deg); }
+  75% { transform: translate(3em, -4em) rotate(220deg); }
+  100% { transform: translate(0, -1em) rotate(-225deg); }
+}
+
+/* =========================================================
+   RESPONSIVE
+   Note: media query breakpoints are kept in px (not em/rem).
+   This is intentional and the one widely-accepted exception:
+   breakpoints describe physical viewport width, not text size,
+   and px breakpoints behave consistently across browsers,
+   whereas em-based breakpoints can shift unexpectedly if a
+   browser's default font-size setting differs.
+   ========================================================= */
+   
+@media (max-width: 992px) {
+  .hero { padding-top: 9rem; align-items: flex-start; height: auto; min-height: 100vh; overflow: visible; }
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .classes-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid,
+  .trainers-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-card .card { width: min(90%, 380px); aspect-ratio: 380 / 508; height: auto; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .nav-toggle { display: flex; }
+  .hero {
+    padding-top: 9.5rem;
+    align-items: flex-start;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border); /* px: hairline */
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .nav-toggle.active span:nth-child(1) { transform: translateY(0.4375rem) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-0.4375rem) rotate(-45deg); }
+
+  .classes-grid { grid-template-columns: 1fr; }
+  .bounceCardsContainer { height: 20rem; }
+  .bounceCardsContainer .card { width: 8.75rem; }
+  .hero-card .card { width: 90%; aspect-ratio: 380 / 508; height: auto; }
+}
